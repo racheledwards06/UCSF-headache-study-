@@ -1,0 +1,417 @@
+/* UCSF Teen Migraine Screener — Landing Page v04 */
+/* UCSF Brand Standards: https://identity.ucsf.edu/brand-guide/color */
+
+:root {
+  --ucsf-navy: #052049;
+  --ucsf-navy-light: #0a2a5c;
+  --ucsf-white: #FFFFFF;
+  --ucsf-light-gray: #F2F3F4;
+  --ucsf-cta-blue: #006BE9;
+  --ucsf-yellow: #FEB80A;
+  --ucsf-blue-gray: #506380;
+  --ucsf-text-muted: rgba(242, 243, 244, 0.75);
+  --ucsf-border: rgba(242, 243, 244, 0.1);
+  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--ucsf-navy);
+  color: var(--ucsf-light-gray);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 30vh;
+  min-height: 200px;
+  overflow: hidden;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2a3a5c 0%, #0a1a3c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-note {
+  color: var(--ucsf-text-muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem;
+}
+
+.ucsf-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ucsf-logo {
+  height: 2.5rem;
+  width: auto;
+}
+
+.ucsf-logo.small {
+  height: 1.75rem;
+}
+
+.ucsf-name {
+  color: var(--ucsf-white);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Main Content */
+.content {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+/* 1. Introduction */
+.intro {
+  text-align: center;
+  padding: 1.5rem 0 2rem;
+}
+
+.intro h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ucsf-white);
+  margin-bottom: 1rem;
+}
+
+.intro-text {
+  font-size: 1rem;
+  color: var(--ucsf-text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* 2. Eligibility */
+.eligibility {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--ucsf-border);
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ucsf-white);
+  margin-bottom: 0.75rem;
+}
+
+.eligibility-lead {
+  font-size: 0.95rem;
+  color: var(--ucsf-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 1rem;
+  color: var(--ucsf-light-gray);
+}
+
+.checkmark {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--ucsf-yellow);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ucsf-yellow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* What to expect (now inside eligibility section) */
+.expect-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ucsf-white);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.expect-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+.expect-list li {
+  font-size: 1rem;
+  color: var(--ucsf-light-gray);
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.expect-list li::before {
+  content: "\2022";
+  color: var(--ucsf-yellow);
+  font-size: 1.25rem;
+  position: absolute;
+  left: 0;
+  top: -0.125rem;
+}
+
+/* 4. CTA */
+.cta-section {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.cta-text {
+  font-size: 1rem;
+  color: var(--ucsf-light-gray);
+  margin-bottom: 1.5rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--ucsf-cta-blue);
+  color: var(--ucsf-white);
+  font-family: var(--font);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.9rem 2.25rem;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background: #0058c4;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.cta-note {
+  font-size: 0.8125rem;
+  color: var(--ucsf-text-muted);
+  margin-top: 0.75rem;
+}
+
+/* 5. Collapsible sections */
+.expandable {
+  border-top: 1px solid var(--ucsf-border);
+  padding: 0;
+}
+
+.expandable summary {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ucsf-white);
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: color 0.2s ease;
+}
+
+.expandable summary::-webkit-details-marker {
+  display: none;
+}
+
+.expandable summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--ucsf-cta-blue);
+  transition: transform 0.2s ease;
+}
+
+.expandable[open] summary::after {
+  content: "\2212";
+}
+
+.expandable summary:hover {
+  color: var(--ucsf-cta-blue);
+}
+
+.expandable-content {
+  padding-bottom: 1.25rem;
+}
+
+.details-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.details-list li {
+  font-size: 1rem;
+  color: var(--ucsf-text-muted);
+  line-height: 1.6;
+}
+
+.details-list strong {
+  color: var(--ucsf-light-gray);
+  font-weight: 600;
+}
+
+.expandable-content a {
+  color: var(--ucsf-cta-blue);
+  text-decoration: none;
+}
+
+.expandable-content a:hover {
+  text-decoration: underline;
+}
+
+.expandable-content p {
+  font-size: 1rem;
+  color: var(--ucsf-text-muted);
+}
+
+/* Fade-in on scroll for all sections */
+.intro, .eligibility, .cta-section, .expandable {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.intro.fade-in, .eligibility.fade-in, .cta-section.fade-in, .expandable.fade-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Keep checklist item animation too */
+.checklist li, .expect-list li {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.checklist li.fade-in, .expect-list li.fade-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--ucsf-border);
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-brand span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ucsf-text-muted);
+}
+
+.footer-text {
+  font-size: 0.8125rem;
+  color: var(--ucsf-text-muted);
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.footer-link {
+  color: var(--ucsf-cta-blue);
+  text-decoration: none;
+  margin-left: 0.5rem;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .intro h1 {
+    font-size: 2.25rem;
+  }
+
+  .content {
+    padding: 2.5rem 2rem 3rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    height: 48vh;
+    min-height: 360px;
+  }
+
+  .intro h1 {
+    font-size: 2.5rem;
+  }
+}

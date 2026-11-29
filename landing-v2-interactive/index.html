@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teen Migraine Screener | UCSF (Interactive)</title>
+  <meta name="description" content="UCSF is studying how teens experience headaches. See if you or your child can join.">
+  <link rel="stylesheet" href="assets/ucsf-banner.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- UCSF Web Banner -->
+  <div id="ucsf-banner-nav" class="logo">
+    <div class="inner">
+      <div>
+        <a class="logotype" href="https://www.ucsf.edu/">
+          <span>University of California San Francisco</span>
+        </a>
+      </div>
+      <div class="nav">
+        <ul>
+          <li><a href="https://www.ucsf.edu/about">About UCSF</a></li>
+          <li><a href="https://www.ucsf.edu/search">Search UCSF</a></li>
+          <li><a href="https://www.ucsfhealth.org/">UCSF Medical Center</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-photo">
+      <div class="photo-placeholder">
+        <span class="photo-note">Teen portrait photo — to be supplied</span>
+      </div>
+    </div>
+    <div class="hero-overlay">
+      <div class="ucsf-brand">
+        <span class="ucsf-name">UCSF Teen Headache Study</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- 1. Short Introduction -->
+    <section class="intro">
+      <h1>Are headaches getting in the way of school?</h1>
+      <p class="intro-text">
+        UCSF researchers want to understand how teens describe their headaches.
+        Your answers could help doctors spot migraine earlier and get teens the
+        right care.
+      </p>
+    </section>
+
+    <!-- 2. Interactive checklist — one at a time -->
+    <section class="eligibility-interactive">
+      <h2>Could this study be a fit for you or your teen?</h2>
+      <p class="step-prompt">Tap to check each one:</p>
+
+      <div class="step-progress">
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+      </div>
+
+      <!-- Single card that swaps content -->
+      <div class="step-card" id="step-card">
+        <button class="step-btn" id="step-btn">
+          <span class="step-num">1</span>
+          <span class="step-text" id="step-text">Are 12–17 years old</span>
+          <span class="step-check">&#10003;</span>
+        </button>
+      </div>
+      <div class="not-sure">
+        <p>Talk it over with a parent or guardian</p>
+        <button class="share-btn" id="share-btn">Share this page</button>
+      </div>
+
+      <!-- All checked — revealed at end -->
+      <div class="all-checked" id="all-checked">
+        <ul class="checklist-final" id="checklist-final"></ul>
+        <a href="#" class="btn-primary">Take the next step</a>
+      </div>
+    </section>
+
+    <!-- Collapsible: More details -->
+    <details class="expandable">
+      <summary>How does the study work?</summary>
+      <div class="expandable-content">
+        <ul class="details-list">
+          <li>
+            <strong>Quick online survey.</strong> Your teen answers a few questions about their headaches. It takes less than 5 minutes, done at home.
+          </li>
+          <li>
+            <strong>We reach out to a parent.</strong> A study team member contacts a parent or guardian to give permission and answer questions.
+          </li>
+          <li>
+            <strong>Short video call with a doctor.</strong> A UCSF headache doctor meets with your teen by video to learn more about their headaches. This helps researchers check their questions.
+          </li>
+          <li>
+            <strong>You get paid.</strong> Teens who take part are paid for their time.
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Collapsible: Contact -->
+    <details class="expandable">
+      <summary>Have questions?</summary>
+      <div class="expandable-content">
+        <p>
+          Email the study team at <a href="mailto:teenheadachestudy@ucsf.edu">teenheadachestudy@ucsf.edu</a>.
+        </p>
+      </div>
+    </details>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="assets/ucsf-logo-white.svg" alt="UCSF" class="ucsf-logo small">
+      <span>University of California San Francisco</span>
+    </div>
+    <p class="footer-text">
+      This study has been approved by the UCSF Institutional Review Board.
+      Taking part is voluntary and your answers stay private.
+    </p>
+  </footer>
+
+  <script>
+    (function() {
+      var items = [
+        'Are 12–17 years old',
+        'Have had at least two headaches in the last three months',
+        'Want to talk with a doctor about their headaches',
+        'Live in California',
+        'Are comfortable reading English',
+        'Have about 5 minutes to do an online survey',
+        'Have a parent or guardian who can give permission'
+      ];
+
+      var current = 0;
+      var card = document.getElementById('step-card');
+      var btn = document.getElementById('step-btn');
+      var num = btn.querySelector('.step-num');
+      var text = document.getElementById('step-text');
+      var dots = document.querySelectorAll('.step-dot');
+      var allChecked = document.getElementById('all-checked');
+      var finalList = document.getElementById('checklist-final');
+
+      function updateCard() {
+        num.textContent = current + 1;
+        text.textContent = items[current];
+        btn.classList.remove('checked');
+        // re-trigger animation
+        card.classList.remove('animate-in');
+        void card.offsetWidth;
+        card.classList.add('animate-in');
+      }
+
+      function showFinal() {
+        card.style.display = 'none';
+        document.querySelector('.not-sure').style.display = 'none';
+
+        document.querySelector('.step-prompt').style.display = 'none';
+        document.querySelector('.step-progress').style.display = 'none';
+        document.querySelector('.not-sure').style.display = 'none';
+
+        // Build the full checked list
+        items.forEach(function(item, i) {
+          var li = document.createElement('li');
+          li.className = 'checked-item';
+          li.style.animationDelay = (i * 0.08) + 's';
+          li.innerHTML = '<span class="checkmark">&#10003;</span><span>' + item + '</span>';
+          finalList.appendChild(li);
+        });
+
+        allChecked.classList.add('show');
+        setTimeout(function() {
+          allChecked.scrollIntoView({ behavior: 'smooth' });
+        }, 400);
+      }
+
+      btn.addEventListener('click', function() {
+        if (btn.classList.contains('checked')) return;
+        btn.classList.add('checked');
+        dots[current].classList.remove('active');
+        dots[current].classList.add('done');
+
+        current++;
+
+        if (current < items.length) {
+          dots[current].classList.add('active');
+          setTimeout(updateCard, 350);
+        } else {
+          setTimeout(showFinal, 500);
+        }
+      });
+
+      // Start
+      card.classList.add('animate-in');
+
+      // Share button
+      var shareBtn = document.getElementById('share-btn');
+      shareBtn.addEventListener('click', function() {
+        if (navigator.share) {
+          navigator.share({
+            title: 'UCSF Teen Migraine Screener',
+            text: 'Check out this UCSF headache study for teens',
+            url: window.location.href
+          }).catch(function() {});
+        } else {
+          // Fallback: copy link
+          var url = window.location.href;
+          navigator.clipboard.writeText(url).then(function() {
+            shareBtn.textContent = 'Link copied';
+            setTimeout(function() { shareBtn.textContent = 'Share this page'; }, 2000);
+          });
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

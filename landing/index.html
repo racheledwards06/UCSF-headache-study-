@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teen Migraine Screener | UCSF</title>
+  <meta name="description" content="UCSF is studying how teens experience headaches. See if you or your child can join.">
+  <link rel="stylesheet" href="assets/ucsf-banner.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- UCSF Web Banner -->
+  <div id="ucsf-banner-nav">
+    <div class="top-header-container">
+      <ul class="menu">
+        <li class="first"><a href="https://www.ucsf.edu/">University of California San Francisco</a></li>
+        <li><a href="https://www.ucsfhealth.org/">UCSF Medical Center</a></li>
+        <li><a href="https://www.ucsf.edu/search">Search UCSF</a></li>
+        <li><a href="https://www.ucsf.edu/about">About UCSF</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-photo">
+      <img src="assets/hero.jpg" alt="Teen experiencing a headache" class="hero-img">
+    </div>
+    <div class="hero-overlay">
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- 1. Short Introduction -->
+    <section class="intro">
+      <h1>Help us understand your headaches</h1>
+      <p class="intro-text">
+        UCSF doctors want to understand how teens experience headaches.
+        Joining this study could help teens like you find out if their headaches
+        are migraines and get help sooner.
+      </p>
+    </section>
+
+    <!-- 2. Could this be a fit? -->
+    <section class="eligibility">
+      <h2>Could this study be a fit for you or your teen?</h2>
+      <ul class="checklist">
+        <li>
+          <span class="checkmark">&#10003;</span>
+          <span>Are between 12 and 17 years old</span>
+        </li>
+        <li>
+          <span class="checkmark">&#10003;</span>
+          <span>Have had two or more headaches in the last three months</span>
+        </li>
+        <li>
+          <span class="checkmark">&#10003;</span>
+          <span>Want to talk to a doctor about their headaches</span>
+        </li>
+        <li>
+          <span class="checkmark">&#10003;</span>
+          <span>Live in California</span>
+        </li>
+        <li>
+          <span class="checkmark">&#10003;</span>
+          <span>Can speak English</span>
+        </li>
+        <li>
+          <span class="checkmark">&#10003;</span>
+          <span>Have 5 minutes to take a survey</span>
+        </li>
+        <li>
+          <span class="checkmark">&#10003;</span>
+          <span>Need a parent or guardian to give permission</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. CTA -->
+    <section class="cta-section">
+      <a href="#" class="btn-primary">Take the survey</a>
+    </section>
+
+    <!-- 5. Collapsible: What happens next -->
+    <!-- 5. Collapsible: How the study works -->
+    <details class="expandable">
+      <summary>How does the study work?</summary>
+      <div class="expandable-content">
+        <ul class="details-list">
+          <li>
+            <strong>Take the survey.</strong> Teens take a short survey. It asks about their headaches and takes less than 5 minutes.
+          </li>
+          <li>
+            <strong>Parent permission.</strong> A UCSF staff member calls a parent or guardian to get permission and walk through what to expect.
+          </li>
+          <li>
+            <strong>Video call with a doctor.</strong> Teens meet with a UCSF headache doctor by video call to talk through their headaches in more detail.
+          </li>
+          <li>
+            <strong>You get paid.</strong> Participants get paid for their time.
+          </li>
+          <li>
+            <strong>Quick timeline.</strong> The survey and the video call happen within about two weeks.
+          </li>
+          <li>
+            <strong>Share with your doctor.</strong> If the teen wants, UCSF staff can send the doctor's findings to their primary care physician.
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 6. Collapsible: Contact -->
+    <details class="expandable">
+      <summary>Have questions?</summary>
+      <div class="expandable-content">
+        <p>
+          Email UCSF staff at <a href="mailto:teenheadachestudy@ucsf.edu">teenheadachestudy@ucsf.edu</a>.
+        </p>
+      </div>
+    </details>
+
+  </main>
+
+  <script>
+    (function() {
+      var items = document.querySelectorAll('.checklist li, .expect-list li');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      items.forEach(function(item) { observer.observe(item); });
+
+      // Accordion: close others when one opens
+      var details = document.querySelectorAll('.expandable');
+      details.forEach(function(d) {
+        d.addEventListener('toggle', function() {
+          if (d.open) {
+            details.forEach(function(other) {
+              if (other !== d) other.open = false;
+            });
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span>University of California San Francisco</span>
+    </div>
+    <p class="footer-text">
+      This study has been approved by the UCSF Institutional Review Board.
+      Taking part is voluntary and your answers stay private.
+      <a href="https://www.ucsf.edu/website-privacy-policy" class="footer-link">Privacy Policy</a>
+    </p>
+  </footer>
+
+</body>
+</html>
